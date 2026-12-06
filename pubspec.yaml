@@ -1,7 +1,7 @@
 name: haizhucode
 description: "HaizhuCode - security-focused AI agent workbench (reverse engineering, CTF, authorized red-blue ops). Fork of opencode-mobile-next."
 publish_to: "none"
-version: 1.0.6+7
+version: 1.1.0+8
 
 environment:
   sdk: ^3.10.0
@@ -142,6 +142,9 @@ flutter:
     # The one-shot, read-only usage check the app runs on a saved computer
     # through OpenCode's terminal API (lib/state/computer_usage_source.dart).
     - tool/quota/read_once.mjs
+    # Optional zero-dependency Allin aggregation gateway
+    # (lib/builtin/allin_gateway_host.dart). Runs inside In-app Ubuntu.
+    - tool/allin/haizhu-allin-gw.mjs
   fonts:
     # Phosphor 2.1.0 artwork (MIT), native IconData for Flutter 3.47.2.
     - family: AppPhosphorRegular

@@ -29,9 +29,18 @@ class _ActivityGlow extends StatefulWidget {
     required this.primary,
     required this.partner,
     required this.lapsPerSecond,
+    this.prism = false,
+    this.core,
     this.wash = true,
     this.ringWidth,
   });
+
+  /// Exhale-inspired orbiting 1 px optical prism beam with a trailing
+  /// multi-stop tail and crisp specular head.
+  final bool prism;
+
+  /// Specular head ink for [prism] mode (supplied from [ThemeRoles.text1]).
+  final Color? core;
 
   /// The soft wash under the line, and the line's width (hook H8).
   final bool wash;
@@ -151,8 +160,14 @@ class _ActivityGlowState extends State<_ActivityGlow>
               radius: widget.radius,
               primary: widget.primary,
               partner: widget.partner,
+              prism: widget.prism,
+              core: widget.core ?? widget.primary,
               wash: widget.wash,
-              lineWidth: widget.ringWidth ?? _ActivityGlow.lineWidth,
+              lineWidth: widget.prism
+                  ? (widget.ringWidth != null
+                        ? math.min(widget.ringWidth!, 1.6)
+                        : 1.4)
+                  : (widget.ringWidth ?? _ActivityGlow.lineWidth),
               repaint: _repaint,
             ),
           ),
@@ -172,11 +187,15 @@ class _GlowPainter extends CustomPainter {
     required this.radius,
     required this.primary,
     required this.partner,
+    required this.prism,
+    required this.core,
     required this.wash,
     required this.lineWidth,
     required super.repaint,
   });
 
+  final bool prism;
+  final Color core;
   final bool wash;
   final double lineWidth;
 
@@ -191,6 +210,42 @@ class _GlowPainter extends CustomPainter {
     final level = strength();
     if (level <= 0.01) return;
     final outline = _composerOutline(size, radius);
+    if (prism) {
+      final mid = Color.lerp(primary, partner, 0.5)!;
+      final head = Color.lerp(primary, core, 0.72)!;
+      Shader beamShader(double share) => SweepGradient(
+        colors: [
+          primary.withValues(alpha: 0),
+          primary.withValues(alpha: 0),
+          partner.withValues(alpha: 0.72 * level * share),
+          mid.withValues(alpha: 0.9 * level * share),
+          primary.withValues(alpha: 0.96 * level * share),
+          head.withValues(alpha: 0.98 * level * share),
+          primary.withValues(alpha: 0),
+        ],
+        stops: const [0.0, 0.56, 0.72, 0.84, 0.93, 0.975, 1.0],
+        transform: GradientRotation(2 * math.pi * (phase() - .25)),
+      ).createShader(Offset.zero & size);
+      if (wash) {
+        canvas.drawPath(
+          outline,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 9
+            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8)
+            ..shader = beamShader(0.24),
+        );
+      }
+      canvas.drawPath(
+        outline,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = lineWidth
+          ..strokeCap = StrokeCap.round
+          ..shader = beamShader(0.92),
+      );
+      return;
+    }
     const peak = _ActivityGlow.linePeak;
     final colors = [
       primary.withValues(alpha: peak),
@@ -234,6 +289,8 @@ class _GlowPainter extends CustomPainter {
       old.radius != radius ||
       old.primary != primary ||
       old.partner != partner ||
+      old.prism != prism ||
+      old.core != core ||
       old.wash != wash ||
       old.lineWidth != lineWidth;
 }
@@ -244,6 +301,14 @@ extension on KitGlowSpeed {
   double get softLaps => switch (this) {
     KitGlowSpeed.slow => 1 / 12,
     KitGlowSpeed.normal => KitMotion.activityGlowLapsPerSecond,
+    KitGlowSpeed.fast => KitMotion.edgeLightMaxLapsPerSecond,
+  };
+
+  /// Exhale's prism beam sweep pace: 1/9.5 laps/s at normal, capped below
+  /// [KitMotion.edgeLightMaxLapsPerSecond].
+  double get prismLaps => switch (this) {
+    KitGlowSpeed.slow => 1 / 13,
+    KitGlowSpeed.normal => KitMotion.prismBeamLapsPerSecond,
     KitGlowSpeed.fast => KitMotion.edgeLightMaxLapsPerSecond,
   };
 }

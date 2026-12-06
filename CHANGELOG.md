@@ -2,6 +2,31 @@
 
 This project is in public alpha. Only the newest preview is supported.
 
+## 1.1.0+8 — 2026-12-06
+
+Allin aggregation gateway integration & Exhale-inspired UI polish. Full notes:
+[docs/releases/v1.1.0+8.md](docs/releases/v1.1.0+8.md).
+- New: Zkali-compatible zero-dependency Allin aggregation gateway
+  (`tool/allin/haizhu-allin-gw.mjs`), bundled as an app asset and managed
+  inside In-app Ubuntu (`InAppAllinGateway`) or connected externally via
+  `/admin/*` Bearer auth.
+- New: OpenAI (`/v1/chat/completions`, `/v1/models`) and Anthropic
+  (`/v1/messages`) bidirectional inbound translation, 12 official providers
+  plus custom endpoint CRUD, multi-account round-robin failover & cooldown,
+  batch key pools, ordered fallback routing groups, HTTP CONNECT / SOCKS5
+  proxy pool, and standards-based OAuth 2.0 (RFC 7636 PKCE loopback with CSRF
+  state checks, RFC 8628 device code flow, and automatic `refresh_token`
+  renewal).
+- New: Allin gateway management and provider OAuth detail sheets in
+  Providers, with one-tap sync into server config (`provider.allin`, optional
+  five-tier thinking) and full profile-deletion cleanup.
+- New: Exhale-inspired `Obsidian Halo` theme pack (`ThemePackId.obsidianHalo`),
+  `Obsidian halo` (`obsidian_halo`) and `Rainy dusk` (`rain_glass`) live
+  backgrounds, `Prism beam` (`KitGlowStyle.prismBeam`) orbiting optical
+  composer border glow, `KitDivider.glint()` sweeping hairline sheen, and
+  precision `KitMotion` timing/curve tokens — all using `ThemeRoles` and
+  honoring reduced motion / Calm mode.
+
 ## 1.0.6+7 — 2026-11-11
 
 Custom-provider context limits + five-tier thinking. Full notes:

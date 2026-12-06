@@ -57,6 +57,26 @@ const _specs = <ThemePackId, _Spec>{
       success: Color(0xFF207348),
     ),
   ),
+  // Obsidian Halo: inspired by exhale's deep obsidian dark-glow palette
+  // (#07070a, #74ccf8 cyan, #9c7cf4 violet) and misty sage-glass light palette
+  // (#e7f0ee, #16222a ink, #1e5668 ocean teal).
+  ThemePackId.obsidianHalo: _Spec(
+    'Obsidian Halo',
+    _Tones(
+      Color(0xFF07070A),
+      Color(0xFFECECEF),
+      Color(0xFF74CCF8),
+      Color(0xFF9C7CF4),
+      success: Color(0xFF7ED6A2),
+    ),
+    _Tones(
+      Color(0xFFE7F0EE),
+      Color(0xFF0D161C),
+      Color(0xFF1E5668),
+      Color(0xFF53468F),
+      success: Color(0xFF1D6947),
+    ),
+  ),
   ThemePackId.dracula: _Spec(
     'Dracula',
     _Tones(

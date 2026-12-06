@@ -482,9 +482,11 @@ class _AppearanceSettingsScreenState extends State<AppearanceSettingsScreen> {
       AppearanceQuestion.glow =>
         !fx.activityGlow
             ? copy.appearanceGlowOff
-            : fx.glowStyle == KitGlowStyle.softRing
-            ? copy.effectsGlowStyleSoft
-            : copy.effectsGlowStyleClassic,
+            : switch (fx.glowStyle) {
+                KitGlowStyle.softRing => copy.effectsGlowStyleSoft,
+                KitGlowStyle.prismBeam => copy.effectsGlowStylePrism,
+                KitGlowStyle.classic => copy.effectsGlowStyleClassic,
+              },
     };
   }
 
@@ -1335,6 +1337,12 @@ class _AppearanceSettingsScreenState extends State<AppearanceSettingsScreen> {
         copy.appearanceGlowSoftHint,
         'softRing',
       ),
+      (
+        KitGlowStyle.prismBeam,
+        copy.effectsGlowStylePrism,
+        copy.appearanceGlowPrismHint,
+        'prismBeam',
+      ),
     ];
     final cards = [
       for (final (style, label, caption, id) in options)
@@ -1363,7 +1371,7 @@ class _AppearanceSettingsScreenState extends State<AppearanceSettingsScreen> {
       key: const ValueKey('effects-glow'),
       child: _inset(
         onePage
-            ? _grid(cards, columns: 3)
+            ? _grid(cards, columns: 2)
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [

@@ -605,6 +605,24 @@ extension _IntegrationsConnect on _IntegrationsScreenState {
     await _load();
   }
 
+  /// Opens the Allin aggregation gateway sheet (in-app Ubuntu or external
+  /// Zkali-compatible gateway). Reloads provider catalog if synced.
+  Future<void> _openAllinGateway() async {
+    var synced = false;
+    await showKitSheet<void>(
+      context,
+      title: _l10n.allinGatewayTitle,
+      icon: AppIconography.layers,
+      height: KitSheetHeight.full,
+      sheetKey: const ValueKey('allin-gateway-sheet'),
+      body: (_) => AllinGatewaySheet(
+        controller: widget.controller,
+        onSynced: () => synced = true,
+      ),
+    );
+    if (synced && mounted) await _load();
+  }
+
   /// Removing a provider the configuration file declared: no sign-in was
   /// ever made from the app, so the confirm names the entry's deletion.
   Future<void> _removeProviderConfig(PresentedIntegration presented) async {

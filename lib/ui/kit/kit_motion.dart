@@ -20,6 +20,26 @@ abstract final class KitMotion {
   /// A control answering a touch: a chip, a toggle, a row's state.
   static const quick = Duration(milliseconds: 150);
 
+  /// Tactile pointer-down response (`exhale` `--press-duration: 45ms`).
+  static const pressQuick = Duration(milliseconds: 45);
+
+  /// Tactile press curve (`exhale` `--press-ease`).
+  static const Curve pressEase = Cubic(0.2, 0.8, 0.2, 1.0);
+
+  /// Gentle tactile release curve (`exhale` `--return-ease`).
+  static const Curve returnEase = Cubic(0.2, 0.9, 0.34, 1.16);
+
+  /// Orbiting optical prism border beam period (`exhale` `--beam-duration: 9.5s`).
+  static const beamLap = Duration(milliseconds: 9500);
+
+  /// Prism beam sweep pace: one lap in 9.5 s (strictly below
+  /// [edgeLightMaxLapsPerSecond]).
+  static const double prismBeamLapsPerSecond = 1 / 9.5;
+
+  /// Period of the subtle horizontal hairline glint sweep (`exhale`
+  /// `glintSweep: 11s`).
+  static const glintSweep = Duration(milliseconds: 11000);
+
   /// A part appearing or changing size: a notice, a section unfolding.
   static const standard = Duration(milliseconds: 250);
 

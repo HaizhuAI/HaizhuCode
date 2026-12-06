@@ -1,5 +1,8 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 
+import 'kit_motion.dart';
 import 'kit_surface_look.dart';
 import 'kit_tokens.dart';
 
@@ -36,7 +39,8 @@ class KitDivider extends StatelessWidget {
     this.endInset = 0,
   }) : assert(endInset >= 0),
        _axis = Axis.horizontal,
-       _section = false;
+       _section = false,
+       _glint = false;
 
   /// A vertical hairline between items in a row, such as a toolbar's
   /// groups. It is as tall as its parent allows.
@@ -44,7 +48,8 @@ class KitDivider extends StatelessWidget {
     : inset = KitDividerInset.none,
       endInset = 0,
       _axis = Axis.vertical,
-      _section = false;
+      _section = false,
+      _glint = false;
 
   /// The rule above a section's label, edge to edge: the `divider` role
   /// asked with `selected: true`. A style draws it only when it answers
@@ -54,7 +59,20 @@ class KitDivider extends StatelessWidget {
     : inset = KitDividerInset.none,
       endInset = 0,
       _axis = Axis.horizontal,
-      _section = true;
+      _section = true,
+      _glint = false;
+
+  /// Exhale-inspired 1 px hairline carrying a slow travelling specular sheen
+  /// (`KitMotion.glintSweep`, 11 s). Falls back to a still pixel-snapped
+  /// hairline under reduced motion, Calm mode, Saver mode, and `flutter test`.
+  const KitDivider.glint({
+    super.key,
+    this.inset = KitDividerInset.none,
+    this.endInset = 0,
+  }) : assert(endInset >= 0),
+       _axis = Axis.horizontal,
+       _section = false,
+       _glint = true;
 
   /// Where the line starts. Ignored on [KitDivider.vertical], which has no
   /// direction.
@@ -67,6 +85,7 @@ class KitDivider extends StatelessWidget {
 
   final Axis _axis;
   final bool _section;
+  final bool _glint;
 
   @override
   Widget build(BuildContext context) {
@@ -94,14 +113,23 @@ class KitDivider extends StatelessWidget {
     // line itself, unambiguously, regardless of the inset padding around
     // it (and never confused with an unrelated ExcludeSemantics, which
     // Text and Icon also wrap themselves in).
+    final animateGlint = _glint && KitMotion.loopsIn(context);
     final line = ExcludeSemantics(
       key: const ValueKey('kit-divider-line'),
-      child: _KitHairline(
-        axis: _axis,
-        thickness: thickness,
-        devicePixelRatio: dpr,
-        color: rule.color,
-      ),
+      child: animateGlint
+          ? _KitGlintHairline(
+              thickness: thickness,
+              baseColor: rule.color,
+              accent: tokens.roles.accent,
+              partner: tokens.roles.codeKeyword,
+              core: tokens.roles.text1,
+            )
+          : _KitHairline(
+              axis: _axis,
+              thickness: thickness,
+              devicePixelRatio: dpr,
+              color: rule.color,
+            ),
     );
     if (_axis == Axis.vertical) return line;
 
@@ -268,4 +296,120 @@ class _RenderKitHairline extends RenderBox {
     if (_devicePixelRatio <= 0) return logical;
     return (logical * _devicePixelRatio).round() / _devicePixelRatio;
   }
+}
+
+/// Slowly travelling specular sheen over a 1 px hairline (`exhale` `glintSweep`).
+/// Only mounted when [KitMotion.loopsIn] is true.
+class _KitGlintHairline extends StatefulWidget {
+  const _KitGlintHairline({
+    required this.thickness,
+    required this.baseColor,
+    required this.accent,
+    required this.partner,
+    required this.core,
+  });
+
+  final double thickness;
+  final Color baseColor;
+  final Color accent;
+  final Color partner;
+  final Color core;
+
+  @override
+  State<_KitGlintHairline> createState() => _KitGlintHairlineState();
+}
+
+class _KitGlintHairlineState extends State<_KitGlintHairline>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: KitMotion.glintSweep,
+  )..repeat();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => RepaintBoundary(
+    child: SizedBox(
+      height: widget.thickness,
+      width: double.infinity,
+      child: CustomPaint(
+        key: const ValueKey('kit-divider-glint'),
+        painter: _GlintHairlinePainter(
+          progress: _controller,
+          baseColor: widget.baseColor,
+          accent: widget.accent,
+          partner: widget.partner,
+          core: widget.core,
+        ),
+      ),
+    ),
+  );
+}
+
+class _GlintHairlinePainter extends CustomPainter {
+  _GlintHairlinePainter({
+    required this.progress,
+    required this.baseColor,
+    required this.accent,
+    required this.partner,
+    required this.core,
+  }) : super(repaint: progress);
+
+  final Animation<double> progress;
+  final Color baseColor;
+  final Color accent;
+  final Color partner;
+  final Color core;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (size.width <= 0 || size.height <= 0) return;
+    final rect = Offset.zero & size;
+    canvas.drawRect(rect, Paint()..color = baseColor);
+    final t = KitMotion.pulse.transform(progress.value);
+    final edgeFade = t < 0.12
+        ? t / 0.12
+        : t > 0.88
+        ? (1.0 - t) / 0.12
+        : 1.0;
+    final span = (size.width * 0.34).clamp(48.0, 140.0);
+    final center = -span * 0.5 + (size.width + span) * t;
+    final left = center - span * 0.5;
+    final right = center + span * 0.5;
+    final alpha = (0.78 * edgeFade).clamp(0.0, 1.0);
+    final sheen = Paint()
+      ..shader = ui.Gradient.linear(
+        Offset(left, 0),
+        Offset(right, 0),
+        [
+          partner.withValues(alpha: 0),
+          partner.withValues(alpha: alpha * 0.72),
+          core.withValues(alpha: alpha),
+          accent.withValues(alpha: alpha * 0.85),
+          accent.withValues(alpha: 0),
+        ],
+        const [0.0, 0.28, 0.5, 0.74, 1.0],
+      );
+    canvas.drawRect(
+      Rect.fromLTRB(
+        left.clamp(0.0, size.width),
+        0,
+        right.clamp(0.0, size.width),
+        size.height,
+      ),
+      sheen,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_GlintHairlinePainter old) =>
+      old.baseColor != baseColor ||
+      old.accent != accent ||
+      old.partner != partner ||
+      old.core != core;
 }

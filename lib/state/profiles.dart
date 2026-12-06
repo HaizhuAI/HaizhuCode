@@ -72,6 +72,12 @@ class ProfileStore {
   /// profile.
   static const quotaTokenKeyPrefix = 'oc.quotaToken.';
 
+  /// Secure-storage slots (`oc.allinToken.<profileId>` and
+  /// `oc.allinExtToken.<profileId>`) for the Allin aggregation gateway admin
+  /// Bearer keys. Deleted with the profile.
+  static const allinTokenKeyPrefix = 'oc.allinToken.';
+  static const allinExtTokenKeyPrefix = 'oc.allinExtToken.';
+
   /// Secure-storage slot (`oc.githubToken.<profileId>`) for the GitHub
   /// sign-in the Git page hands to `git push`/`git pull` in that profile's
   /// environment (lib/state/github_account.dart). Deleted with the profile
@@ -159,6 +165,8 @@ class ProfileStore {
         key.startsWith(_codexTokenKey) ||
         key.startsWith(teamEngineAuthKey) ||
         key.startsWith(quotaTokenKeyPrefix) ||
+        key.startsWith(allinTokenKeyPrefix) ||
+        key.startsWith(allinExtTokenKeyPrefix) ||
         key.startsWith(githubTokenKeyPrefix) ||
         key.startsWith(phoneAgentHostSecretPrefix) ||
         key.startsWith(byoHostSecretsKeyPrefix);
@@ -753,6 +761,8 @@ class ProfileStore {
         await secure.delete(key: key);
       }
       await secure.delete(key: '$quotaTokenKeyPrefix$id');
+      await secure.delete(key: '$allinTokenKeyPrefix$id');
+      await secure.delete(key: '$allinExtTokenKeyPrefix$id');
       await secure.delete(key: '$githubTokenKeyPrefix$id');
     } catch (error) {
       await _restoreProfiles(previousRaw);

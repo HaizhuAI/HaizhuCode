@@ -782,6 +782,7 @@ class _GlowSample extends StatelessWidget {
     final tokens = KitTokens.of(context);
     final roles = tokens.roles;
     final soft = style == KitGlowStyle.softRing;
+    final prism = style == KitGlowStyle.prismBeam;
     final off = style == null;
     final radius = BorderRadius.circular(tokens.composerRadius);
     final box = Container(
@@ -798,6 +799,8 @@ class _GlowSample extends StatelessWidget {
               ? roles.hairline
               : soft
               ? roles.accent
+              : prism
+              ? roles.codeKeyword.withValues(alpha: .72)
               : roles.accent.withValues(alpha: .35),
           width: soft
               ? KitTokens.focusRingWidth(context) * 1.5
@@ -809,6 +812,12 @@ class _GlowSample extends StatelessWidget {
               color: roles.accent.withValues(alpha: .55),
               blurRadius: tokens.space4,
               spreadRadius: tokens.space1 / 2,
+            ),
+          ] else if (prism) ...[
+            BoxShadow(
+              color: roles.codeKeyword.withValues(alpha: .35),
+              blurRadius: tokens.space3,
+              spreadRadius: tokens.space1 / 4,
             ),
           ],
         ],
@@ -856,10 +865,22 @@ class _GlowSample extends StatelessWidget {
                   start: tokens.space6 * 1.4,
                   top: -KitTokens.focusRingWidth(context),
                   child: Container(
-                    width: tokens.space6,
-                    height: KitTokens.focusRingWidth(context) * 2,
+                    width: prism ? tokens.space6 * 1.8 : tokens.space6,
+                    height: prism
+                        ? KitTokens.focusRingWidth(context) * 1.2
+                        : KitTokens.focusRingWidth(context) * 2,
                     decoration: BoxDecoration(
-                      color: roles.accent,
+                      color: prism ? null : roles.accent,
+                      gradient: prism
+                          ? LinearGradient(
+                              colors: [
+                                roles.codeKeyword.withValues(alpha: 0),
+                                roles.codeKeyword,
+                                roles.accent,
+                                roles.text1,
+                              ],
+                            )
+                          : null,
                       borderRadius: BorderRadius.circular(tokens.space1),
                       boxShadow: [
                         BoxShadow(

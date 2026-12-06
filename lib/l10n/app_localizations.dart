@@ -56963,6 +56963,600 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keeps the configuration entry but takes it out of the agent picker.'**
   String get assistantDisableHint;
+
+  /// Live background style name: Obsidian Halo horizon arc and stardust
+  ///
+  /// In en, this message translates to:
+  /// **'Obsidian halo'**
+  String get liveStyleObsidianHalo;
+
+  /// Live background style name: Rainy Dusk glass droplets and rivulets
+  ///
+  /// In en, this message translates to:
+  /// **'Rainy dusk'**
+  String get liveStyleRainGlass;
+
+  /// Composer activity glow style: orbiting optical iridescent border beam
+  ///
+  /// In en, this message translates to:
+  /// **'Prism beam'**
+  String get effectsGlowStylePrism;
+
+  /// Hint under the Prism beam glow option
+  ///
+  /// In en, this message translates to:
+  /// **'A razor-thin iridescent beam orbiting the border'**
+  String get appearanceGlowPrismHint;
+
+  /// Title of the Allin aggregation gateway row and sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Allin gateway'**
+  String get allinGatewayTitle;
+
+  /// Supporting line on the Providers page for Allin gateway
+  ///
+  /// In en, this message translates to:
+  /// **'Aggregate providers, key pools, OAuth and fallback routes.'**
+  String get allinGatewayRowHint;
+
+  /// Intro text inside the Allin gateway sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Local OpenAI & Anthropic compatible gateway adapted from Zkali. Supports official API keys, custom endpoints, and user-configured OAuth (PKCE loopback or device code).'**
+  String get allinGatewayIntro;
+
+  /// Accessibility label for the in-app vs external mode switcher
+  ///
+  /// In en, this message translates to:
+  /// **'Gateway mode'**
+  String get allinModeLabel;
+
+  /// Segment label for running the gateway inside In-app Ubuntu
+  ///
+  /// In en, this message translates to:
+  /// **'In-app Ubuntu'**
+  String get allinModeInApp;
+
+  /// Segment label for connecting to an external Allin gateway
+  ///
+  /// In en, this message translates to:
+  /// **'External server'**
+  String get allinModeExternal;
+
+  /// Switch title to start or stop the in-app Allin gateway
+  ///
+  /// In en, this message translates to:
+  /// **'Run local gateway'**
+  String get allinEnableTitle;
+
+  /// Switch hint for the in-app Allin gateway
+  ///
+  /// In en, this message translates to:
+  /// **'Listens locally on loopback with a protected Bearer key.'**
+  String get allinEnableHint;
+
+  /// Notice when the active profile is not an in-app Ubuntu server
+  ///
+  /// In en, this message translates to:
+  /// **'In-app Ubuntu is only available on this phone\'s built-in server. Switch to External server to connect to a desktop Zkali gateway.'**
+  String get allinInAppUnavailable;
+
+  /// Field label for external Allin gateway origin
+  ///
+  /// In en, this message translates to:
+  /// **'Gateway URL'**
+  String get allinExternalUrlField;
+
+  /// Field label for external Allin gateway Bearer token
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Bearer key'**
+  String get allinExternalTokenField;
+
+  /// Helper under the external gateway token field
+  ///
+  /// In en, this message translates to:
+  /// **'Stored in device secure storage; never shown again.'**
+  String get allinExternalTokenHint;
+
+  /// Button to save external gateway credentials and load state
+  ///
+  /// In en, this message translates to:
+  /// **'Connect gateway'**
+  String get allinConnectAction;
+
+  /// Button to reload Allin gateway state
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get allinRefreshAction;
+
+  /// Technical: status line when the Allin gateway responds
+  ///
+  /// In en, this message translates to:
+  /// **'Running on port {port} · v{version}'**
+  String allinStatusRunning(int port, String version);
+
+  /// Status line when the gateway is not running
+  ///
+  /// In en, this message translates to:
+  /// **'Gateway stopped'**
+  String get allinStatusStopped;
+
+  /// Count chip label for configured providers
+  ///
+  /// In en, this message translates to:
+  /// **'Providers'**
+  String get allinMetricProviders;
+
+  /// Count chip label for total pooled accounts and keys
+  ///
+  /// In en, this message translates to:
+  /// **'Credentials'**
+  String get allinMetricAccounts;
+
+  /// Count chip label for exposed models
+  ///
+  /// In en, this message translates to:
+  /// **'Models'**
+  String get allinMetricModels;
+
+  /// Button to register provider.allin in server config
+  ///
+  /// In en, this message translates to:
+  /// **'Sync to server'**
+  String get allinSyncButton;
+
+  /// Toggle to limit synced models to providers with credentials
+  ///
+  /// In en, this message translates to:
+  /// **'Only active providers'**
+  String get allinSyncConfiguredOnly;
+
+  /// Hint for active-only sync toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Includes routing groups and models from enabled providers with keys.'**
+  String get allinSyncConfiguredOnlyHint;
+
+  /// Toggle to expose five reasoning effort variants on synced models
+  ///
+  /// In en, this message translates to:
+  /// **'Enable five-tier thinking'**
+  String get allinSyncThinking;
+
+  /// Confirmation after syncing Allin models to OpenCode
+  ///
+  /// In en, this message translates to:
+  /// **'Synced {count} models to provider.allin.'**
+  String allinSyncDone(int count);
+
+  /// Error when syncing Allin models to OpenCode fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not sync Allin to server config: {detail}'**
+  String allinSyncFailed(String detail);
+
+  /// Accessibility label for Providers/Groups/Proxies tabs
+  ///
+  /// In en, this message translates to:
+  /// **'Gateway sections'**
+  String get allinTabLabel;
+
+  /// Tab label for gateway providers
+  ///
+  /// In en, this message translates to:
+  /// **'Providers'**
+  String get allinTabProviders;
+
+  /// Tab label for routing groups
+  ///
+  /// In en, this message translates to:
+  /// **'Groups'**
+  String get allinTabGroups;
+
+  /// Tab label for proxy pool
+  ///
+  /// In en, this message translates to:
+  /// **'Proxies'**
+  String get allinTabProxies;
+
+  /// Search field label inside Allin Gateway providers tab
+  ///
+  /// In en, this message translates to:
+  /// **'Search providers or models'**
+  String get allinSearchProviders;
+
+  /// Supporting line on each Allin provider row
+  ///
+  /// In en, this message translates to:
+  /// **'{lane} · {creds} credentials · {models} models'**
+  String allinProviderSummary(String lane, int creds, int models);
+
+  /// Tag label when a provider is turned off
+  ///
+  /// In en, this message translates to:
+  /// **'Disabled'**
+  String get allinProviderDisabled;
+
+  /// Row and sheet title for adding a custom Allin provider
+  ///
+  /// In en, this message translates to:
+  /// **'Add custom endpoint'**
+  String get allinAddProviderTitle;
+
+  /// Supporting text for adding a custom Allin provider
+  ///
+  /// In en, this message translates to:
+  /// **'OpenAI or Anthropic compatible upstream.'**
+  String get allinAddProviderHint;
+
+  /// Notice when a gateway provider is created or updated
+  ///
+  /// In en, this message translates to:
+  /// **'Provider saved.'**
+  String get allinProviderSaved;
+
+  /// Notice when a custom gateway provider is deleted
+  ///
+  /// In en, this message translates to:
+  /// **'Provider removed.'**
+  String get allinProviderDeleted;
+
+  /// Destructive button to delete a custom Allin provider
+  ///
+  /// In en, this message translates to:
+  /// **'Remove custom provider'**
+  String get allinProviderDeleteAction;
+
+  /// Confirmation dialog title when removing a custom Allin provider
+  ///
+  /// In en, this message translates to:
+  /// **'Remove custom provider?'**
+  String get allinProviderDeleteTitle;
+
+  /// Confirmation button label when removing a custom Allin provider
+  ///
+  /// In en, this message translates to:
+  /// **'Remove provider'**
+  String get allinProviderDeleteConfirm;
+
+  /// Switch to enable or disable a provider in routing
+  ///
+  /// In en, this message translates to:
+  /// **'Provider enabled'**
+  String get allinProviderEnabledTitle;
+
+  /// Single-line comma-separated model IDs input
+  ///
+  /// In en, this message translates to:
+  /// **'Model IDs (comma separated)'**
+  String get allinProviderModelsField;
+
+  /// Button to save provider base URL and model settings
+  ///
+  /// In en, this message translates to:
+  /// **'Save settings'**
+  String get allinSaveSettingsAction;
+
+  /// Section label for adding a single credential
+  ///
+  /// In en, this message translates to:
+  /// **'API key or token'**
+  String get allinAddTokenSection;
+
+  /// Field for naming an Allin pooled account
+  ///
+  /// In en, this message translates to:
+  /// **'Label (optional)'**
+  String get allinAccountLabelField;
+
+  /// Secret input for adding one credential
+  ///
+  /// In en, this message translates to:
+  /// **'API key / Bearer token'**
+  String get allinTokenField;
+
+  /// Button to append one account to the provider pool
+  ///
+  /// In en, this message translates to:
+  /// **'Add credential'**
+  String get allinAddAccountAction;
+
+  /// Secret input for importing multiple API keys at once
+  ///
+  /// In en, this message translates to:
+  /// **'Batch API keys (comma or space separated)'**
+  String get allinBulkKeysField;
+
+  /// Button to batch-import API keys
+  ///
+  /// In en, this message translates to:
+  /// **'Import keys'**
+  String get allinImportKeysAction;
+
+  /// Notice after bulk importing API keys
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {added} new key(s) ({total} total).'**
+  String allinKeysImported(int added, int total);
+
+  /// Section header for standards-based OAuth config
+  ///
+  /// In en, this message translates to:
+  /// **'OAuth authorization'**
+  String get allinOAuthSection;
+
+  /// Note explaining user-supplied OAuth config
+  ///
+  /// In en, this message translates to:
+  /// **'Configure your own official OAuth client credentials. Secrets are stored locally with restricted permissions.'**
+  String get allinOAuthNotice;
+
+  /// Accessibility label for OAuth flow selector
+  ///
+  /// In en, this message translates to:
+  /// **'Grant type'**
+  String get allinOAuthFlowLabel;
+
+  /// OAuth 2.0 Authorization Code + PKCE loopback option
+  ///
+  /// In en, this message translates to:
+  /// **'PKCE loopback'**
+  String get allinOAuthPkce;
+
+  /// OAuth 2.0 RFC 8628 Device Flow option
+  ///
+  /// In en, this message translates to:
+  /// **'Device code'**
+  String get allinOAuthDevice;
+
+  /// OAuth 2.0 client_id field label
+  ///
+  /// In en, this message translates to:
+  /// **'Client ID'**
+  String get allinOAuthClientId;
+
+  /// OAuth 2.0 write-only client_secret field label
+  ///
+  /// In en, this message translates to:
+  /// **'Client secret (optional)'**
+  String get allinOAuthClientSecret;
+
+  /// Helper when the gateway already stores a client secret
+  ///
+  /// In en, this message translates to:
+  /// **'A client secret is saved. Leave blank to keep it.'**
+  String get allinOAuthSecretSaved;
+
+  /// OAuth 2.0 authorization endpoint URL field
+  ///
+  /// In en, this message translates to:
+  /// **'Authorization URL'**
+  String get allinOAuthAuthUrl;
+
+  /// RFC 8628 device authorization endpoint URL field
+  ///
+  /// In en, this message translates to:
+  /// **'Device authorization URL'**
+  String get allinOAuthDeviceUrl;
+
+  /// OAuth 2.0 token endpoint URL field
+  ///
+  /// In en, this message translates to:
+  /// **'Token URL'**
+  String get allinOAuthTokenUrl;
+
+  /// OIDC userinfo URL field
+  ///
+  /// In en, this message translates to:
+  /// **'Userinfo URL (optional)'**
+  String get allinOAuthUserinfoUrl;
+
+  /// OAuth 2.0 scope field
+  ///
+  /// In en, this message translates to:
+  /// **'Scope'**
+  String get allinOAuthScope;
+
+  /// Button to save provider OAuth 2.0 settings
+  ///
+  /// In en, this message translates to:
+  /// **'Save OAuth config'**
+  String get allinOAuthSave;
+
+  /// Button to initiate the configured OAuth 2.0 flow
+  ///
+  /// In en, this message translates to:
+  /// **'Start sign-in'**
+  String get allinOAuthStart;
+
+  /// Heading for the active OAuth flow card
+  ///
+  /// In en, this message translates to:
+  /// **'Authorizing {name}'**
+  String allinAuthCardTitle(String name);
+
+  /// Label above KitOneTimeCode for RFC 8628 device code
+  ///
+  /// In en, this message translates to:
+  /// **'Device verification code'**
+  String get allinAuthCodeLabel;
+
+  /// Button to launch the OAuth authorize URL externally
+  ///
+  /// In en, this message translates to:
+  /// **'Open authorize page'**
+  String get allinAuthOpenBrowser;
+
+  /// Manual paste fallback input for authorization code
+  ///
+  /// In en, this message translates to:
+  /// **'Code or callback URL'**
+  String get allinAuthPasteField;
+
+  /// Button to exchange the pasted authorization code
+  ///
+  /// In en, this message translates to:
+  /// **'Submit code'**
+  String get allinAuthSubmitCode;
+
+  /// Button to cancel an in-flight OAuth flow
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get allinAuthCancel;
+
+  /// Status line while polling an OAuth flow
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for browser authorization…'**
+  String get allinAuthPolling;
+
+  /// Notice shown when an OAuth flow completes
+  ///
+  /// In en, this message translates to:
+  /// **'Account authorized and added to the pool.'**
+  String get allinAuthDone;
+
+  /// Section header listing accounts and keys
+  ///
+  /// In en, this message translates to:
+  /// **'Pooled credentials'**
+  String get allinAccountsSection;
+
+  /// Empty state for a provider credential pool
+  ///
+  /// In en, this message translates to:
+  /// **'No accounts or keys added yet.'**
+  String get allinNoCredentials;
+
+  /// Chip shown on an account in temporary cooldown
+  ///
+  /// In en, this message translates to:
+  /// **'Cooling down'**
+  String get allinCooldownChip;
+
+  /// Menu action to clear an account cooldown immediately
+  ///
+  /// In en, this message translates to:
+  /// **'Reset cooldown'**
+  String get allinResetCooldown;
+
+  /// Menu action to refresh an OAuth account token
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh token'**
+  String get allinRefreshToken;
+
+  /// Menu action to delete an account, key, group or proxy
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get allinRemoveAction;
+
+  /// Intro text on the Groups tab
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered fallback routes. Each group tries enabled providers left to right, skipping credentials in cooldown.'**
+  String get allinGroupsIntro;
+
+  /// Input label for routing group alias
+  ///
+  /// In en, this message translates to:
+  /// **'Group ID'**
+  String get allinGroupIdField;
+
+  /// Input label for routing group display name
+  ///
+  /// In en, this message translates to:
+  /// **'Display name'**
+  String get allinGroupDisplayField;
+
+  /// Ordered comma-separated list of target provider IDs
+  ///
+  /// In en, this message translates to:
+  /// **'Provider IDs (comma separated)'**
+  String get allinGroupTargetsField;
+
+  /// Button to create or update a routing group
+  ///
+  /// In en, this message translates to:
+  /// **'Save group'**
+  String get allinGroupSaveAction;
+
+  /// Notice after updating routing groups
+  ///
+  /// In en, this message translates to:
+  /// **'Routing group saved.'**
+  String get allinGroupSaved;
+
+  /// Intro text on the Proxies tab
+  ///
+  /// In en, this message translates to:
+  /// **'Import HTTP CONNECT or SOCKS5 proxies (credentials are masked on display) and distribute them across pooled accounts.'**
+  String get allinProxiesIntro;
+
+  /// Input for adding HTTP/SOCKS5 proxy URLs
+  ///
+  /// In en, this message translates to:
+  /// **'Proxy URLs (comma or space separated)'**
+  String get allinProxyInputField;
+
+  /// Button to import proxy entries
+  ///
+  /// In en, this message translates to:
+  /// **'Import proxies'**
+  String get allinProxyImportAction;
+
+  /// Button to round-robin assign proxies to accounts
+  ///
+  /// In en, this message translates to:
+  /// **'Assign to accounts'**
+  String get allinProxyAssignAction;
+
+  /// Button to probe a proxy tunnel
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get allinProxyTestAction;
+
+  /// Notice after importing proxies
+  ///
+  /// In en, this message translates to:
+  /// **'Added {added} proxy(s), skipped {skipped}.'**
+  String allinProxyImported(int added, int skipped);
+
+  /// Notice after round-robin proxy assignment
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned proxies across {count} account(s).'**
+  String allinProxyAssigned(int count);
+
+  /// Empty state for the proxy pool
+  ///
+  /// In en, this message translates to:
+  /// **'No proxies in the pool.'**
+  String get allinProxiesEmpty;
+
+  /// Error when In-app Ubuntu is not installed or ready
+  ///
+  /// In en, this message translates to:
+  /// **'In-app Ubuntu is not ready yet. Finish setting it up first.'**
+  String get allinFailureLinux;
+
+  /// Error when Node is missing in In-app Ubuntu
+  ///
+  /// In en, this message translates to:
+  /// **'Node.js 20+ was not found inside In-app Ubuntu.'**
+  String get allinFailureNoNode;
+
+  /// Generic gateway error message
+  ///
+  /// In en, this message translates to:
+  /// **'Gateway action failed: {detail}'**
+  String allinFailureGeneric(String detail);
 }
 
 class _AppLocalizationsDelegate

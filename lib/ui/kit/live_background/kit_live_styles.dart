@@ -15,8 +15,10 @@ import 'styles/kit_live_light_rays.dart';
 import 'styles/kit_live_liquid_blobs.dart';
 import 'styles/kit_live_matrix_rain.dart';
 import 'styles/kit_live_mesh.dart';
+import 'styles/kit_live_obsidian_halo.dart';
 import 'styles/kit_live_oscilloscope.dart';
 import 'styles/kit_live_radar.dart';
+import 'styles/kit_live_rain_glass.dart';
 import 'styles/kit_live_silk.dart';
 import 'styles/kit_live_topo.dart';
 
@@ -46,6 +48,8 @@ const List<KitLiveStyle> kitLiveStyles = <KitLiveStyle>[
   KitLiveSilk(),
   KitLiveCaustics(),
   KitLiveBokeh(),
+  KitLiveObsidianHalo(),
+  KitLiveRainGlass(),
 ];
 
 /// The look shipped as the default.

@@ -42,6 +42,7 @@ enum ThemePackId {
   amber,
   highContrast,
   dsha,
+  obsidianHalo,
   dynamic,
 }
 

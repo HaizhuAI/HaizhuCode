@@ -2,6 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../builtin/allin_gateway_client.dart';
+import '../../builtin/allin_gateway_host.dart';
+import '../../domain/allin_gateway.dart';
 import '../../domain/mcp_oauth.dart';
 import '../../l10n/app_localizations.dart';
 import '../../domain/model_display_name.dart';
@@ -33,6 +36,8 @@ part 'library/integrations_autowait.dart';
 part 'library/integration_tiles.dart';
 part 'library/credential_sheet.dart';
 part 'library/custom_provider_sheet.dart';
+part 'library/allin_gateway_sheet.dart';
+part 'library/allin_gateway_provider_sheet.dart';
 part 'library/assistant_preset_sheet.dart';
 part 'library/command_auth_sheet.dart';
 part 'library/pending_auth_recovery.dart';

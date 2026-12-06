@@ -135,6 +135,7 @@ class _ComposerFrameState extends State<_ComposerFrame>
     final allowed =
         on && level != KitMotionLevel.off && !KitMotion.reduced(context);
     final classic = effects.glowStyle == KitGlowStyle.classic;
+    final prism = effects.glowStyle == KitGlowStyle.prismBeam;
     final mode = level == KitMotionLevel.calm
         ? _GlowMode.calm
         : KitMotion.loops
@@ -209,8 +210,14 @@ class _ComposerFrameState extends State<_ComposerFrame>
                     mode: mode,
                     radius: widget.radius,
                     primary: primary,
-                    partner: partner,
-                    lapsPerSecond: effects.glowSpeed.softLaps,
+                    partner: prism
+                        ? KitTokens.of(context).roles.codeKeyword
+                        : partner,
+                    prism: prism,
+                    core: KitTokens.of(context).roles.text1,
+                    lapsPerSecond: prism
+                        ? effects.glowSpeed.prismLaps
+                        : effects.glowSpeed.softLaps,
                     wash: glow.halo,
                     ringWidth: glow.lineWidth,
                   ),

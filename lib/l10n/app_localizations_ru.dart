@@ -36261,4 +36261,332 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get assistantDisableHint =>
       'Keeps the configuration entry but takes it out of the agent picker.';
+
+  @override
+  String get liveStyleObsidianHalo => 'Obsidian halo';
+
+  @override
+  String get liveStyleRainGlass => 'Rainy dusk';
+
+  @override
+  String get effectsGlowStylePrism => 'Prism beam';
+
+  @override
+  String get appearanceGlowPrismHint =>
+      'A razor-thin iridescent beam orbiting the border';
+
+  @override
+  String get allinGatewayTitle => 'Allin gateway';
+
+  @override
+  String get allinGatewayRowHint =>
+      'Aggregate providers, key pools, OAuth and fallback routes.';
+
+  @override
+  String get allinGatewayIntro =>
+      'Local OpenAI & Anthropic compatible gateway adapted from Zkali. Supports official API keys, custom endpoints, and user-configured OAuth (PKCE loopback or device code).';
+
+  @override
+  String get allinModeLabel => 'Gateway mode';
+
+  @override
+  String get allinModeInApp => 'In-app Ubuntu';
+
+  @override
+  String get allinModeExternal => 'External server';
+
+  @override
+  String get allinEnableTitle => 'Run local gateway';
+
+  @override
+  String get allinEnableHint =>
+      'Listens locally on loopback with a protected Bearer key.';
+
+  @override
+  String get allinInAppUnavailable =>
+      'In-app Ubuntu is only available on this phone\'s built-in server. Switch to External server to connect to a desktop Zkali gateway.';
+
+  @override
+  String get allinExternalUrlField => 'Gateway URL';
+
+  @override
+  String get allinExternalTokenField => 'Admin Bearer key';
+
+  @override
+  String get allinExternalTokenHint =>
+      'Stored in device secure storage; never shown again.';
+
+  @override
+  String get allinConnectAction => 'Connect gateway';
+
+  @override
+  String get allinRefreshAction => 'Refresh';
+
+  @override
+  String allinStatusRunning(int port, String version) {
+    return 'Running on port $port · v$version';
+  }
+
+  @override
+  String get allinStatusStopped => 'Gateway stopped';
+
+  @override
+  String get allinMetricProviders => 'Providers';
+
+  @override
+  String get allinMetricAccounts => 'Credentials';
+
+  @override
+  String get allinMetricModels => 'Models';
+
+  @override
+  String get allinSyncButton => 'Sync to server';
+
+  @override
+  String get allinSyncConfiguredOnly => 'Only active providers';
+
+  @override
+  String get allinSyncConfiguredOnlyHint =>
+      'Includes routing groups and models from enabled providers with keys.';
+
+  @override
+  String get allinSyncThinking => 'Enable five-tier thinking';
+
+  @override
+  String allinSyncDone(int count) {
+    return 'Synced $count models to provider.allin.';
+  }
+
+  @override
+  String allinSyncFailed(String detail) {
+    return 'Could not sync Allin to server config: $detail';
+  }
+
+  @override
+  String get allinTabLabel => 'Gateway sections';
+
+  @override
+  String get allinTabProviders => 'Providers';
+
+  @override
+  String get allinTabGroups => 'Groups';
+
+  @override
+  String get allinTabProxies => 'Proxies';
+
+  @override
+  String get allinSearchProviders => 'Search providers or models';
+
+  @override
+  String allinProviderSummary(String lane, int creds, int models) {
+    return '$lane · $creds credentials · $models models';
+  }
+
+  @override
+  String get allinProviderDisabled => 'Disabled';
+
+  @override
+  String get allinAddProviderTitle => 'Add custom endpoint';
+
+  @override
+  String get allinAddProviderHint => 'OpenAI or Anthropic compatible upstream.';
+
+  @override
+  String get allinProviderSaved => 'Provider saved.';
+
+  @override
+  String get allinProviderDeleted => 'Provider removed.';
+
+  @override
+  String get allinProviderDeleteAction => 'Remove custom provider';
+
+  @override
+  String get allinProviderDeleteTitle => 'Remove custom provider?';
+
+  @override
+  String get allinProviderDeleteConfirm => 'Remove provider';
+
+  @override
+  String get allinProviderEnabledTitle => 'Provider enabled';
+
+  @override
+  String get allinProviderModelsField => 'Model IDs (comma separated)';
+
+  @override
+  String get allinSaveSettingsAction => 'Save settings';
+
+  @override
+  String get allinAddTokenSection => 'API key or token';
+
+  @override
+  String get allinAccountLabelField => 'Label (optional)';
+
+  @override
+  String get allinTokenField => 'API key / Bearer token';
+
+  @override
+  String get allinAddAccountAction => 'Add credential';
+
+  @override
+  String get allinBulkKeysField => 'Batch API keys (comma or space separated)';
+
+  @override
+  String get allinImportKeysAction => 'Import keys';
+
+  @override
+  String allinKeysImported(int added, int total) {
+    return 'Imported $added new key(s) ($total total).';
+  }
+
+  @override
+  String get allinOAuthSection => 'OAuth authorization';
+
+  @override
+  String get allinOAuthNotice =>
+      'Configure your own official OAuth client credentials. Secrets are stored locally with restricted permissions.';
+
+  @override
+  String get allinOAuthFlowLabel => 'Grant type';
+
+  @override
+  String get allinOAuthPkce => 'PKCE loopback';
+
+  @override
+  String get allinOAuthDevice => 'Device code';
+
+  @override
+  String get allinOAuthClientId => 'Client ID';
+
+  @override
+  String get allinOAuthClientSecret => 'Client secret (optional)';
+
+  @override
+  String get allinOAuthSecretSaved =>
+      'A client secret is saved. Leave blank to keep it.';
+
+  @override
+  String get allinOAuthAuthUrl => 'Authorization URL';
+
+  @override
+  String get allinOAuthDeviceUrl => 'Device authorization URL';
+
+  @override
+  String get allinOAuthTokenUrl => 'Token URL';
+
+  @override
+  String get allinOAuthUserinfoUrl => 'Userinfo URL (optional)';
+
+  @override
+  String get allinOAuthScope => 'Scope';
+
+  @override
+  String get allinOAuthSave => 'Save OAuth config';
+
+  @override
+  String get allinOAuthStart => 'Start sign-in';
+
+  @override
+  String allinAuthCardTitle(String name) {
+    return 'Authorizing $name';
+  }
+
+  @override
+  String get allinAuthCodeLabel => 'Device verification code';
+
+  @override
+  String get allinAuthOpenBrowser => 'Open authorize page';
+
+  @override
+  String get allinAuthPasteField => 'Code or callback URL';
+
+  @override
+  String get allinAuthSubmitCode => 'Submit code';
+
+  @override
+  String get allinAuthCancel => 'Cancel';
+
+  @override
+  String get allinAuthPolling => 'Waiting for browser authorization…';
+
+  @override
+  String get allinAuthDone => 'Account authorized and added to the pool.';
+
+  @override
+  String get allinAccountsSection => 'Pooled credentials';
+
+  @override
+  String get allinNoCredentials => 'No accounts or keys added yet.';
+
+  @override
+  String get allinCooldownChip => 'Cooling down';
+
+  @override
+  String get allinResetCooldown => 'Reset cooldown';
+
+  @override
+  String get allinRefreshToken => 'Refresh token';
+
+  @override
+  String get allinRemoveAction => 'Remove';
+
+  @override
+  String get allinGroupsIntro =>
+      'Ordered fallback routes. Each group tries enabled providers left to right, skipping credentials in cooldown.';
+
+  @override
+  String get allinGroupIdField => 'Group ID';
+
+  @override
+  String get allinGroupDisplayField => 'Display name';
+
+  @override
+  String get allinGroupTargetsField => 'Provider IDs (comma separated)';
+
+  @override
+  String get allinGroupSaveAction => 'Save group';
+
+  @override
+  String get allinGroupSaved => 'Routing group saved.';
+
+  @override
+  String get allinProxiesIntro =>
+      'Import HTTP CONNECT or SOCKS5 proxies (credentials are masked on display) and distribute them across pooled accounts.';
+
+  @override
+  String get allinProxyInputField => 'Proxy URLs (comma or space separated)';
+
+  @override
+  String get allinProxyImportAction => 'Import proxies';
+
+  @override
+  String get allinProxyAssignAction => 'Assign to accounts';
+
+  @override
+  String get allinProxyTestAction => 'Test';
+
+  @override
+  String allinProxyImported(int added, int skipped) {
+    return 'Added $added proxy(s), skipped $skipped.';
+  }
+
+  @override
+  String allinProxyAssigned(int count) {
+    return 'Assigned proxies across $count account(s).';
+  }
+
+  @override
+  String get allinProxiesEmpty => 'No proxies in the pool.';
+
+  @override
+  String get allinFailureLinux =>
+      'In-app Ubuntu is not ready yet. Finish setting it up first.';
+
+  @override
+  String get allinFailureNoNode =>
+      'Node.js 20+ was not found inside In-app Ubuntu.';
+
+  @override
+  String allinFailureGeneric(String detail) {
+    return 'Gateway action failed: $detail';
+  }
 }

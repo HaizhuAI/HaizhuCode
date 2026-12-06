@@ -34201,4 +34201,322 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get assistantDisableHint => '保留配置条目，但从智能体选择器中移除。';
+
+  @override
+  String get liveStyleObsidianHalo => '曜石光晕';
+
+  @override
+  String get liveStyleRainGlass => '雨夜玻璃';
+
+  @override
+  String get effectsGlowStylePrism => '棱镜流光';
+
+  @override
+  String get appearanceGlowPrismHint => '一缕纤细虹彩光束沿输入框边缘缓缓环绕';
+
+  @override
+  String get allinGatewayTitle => 'Allin 聚合网关';
+
+  @override
+  String get allinGatewayRowHint => '统一管理多供应商、密钥池、OAuth 2.0 授权与分组回退路由。';
+
+  @override
+  String get allinGatewayIntro =>
+      '适配自 Zkali 契约的本地 OpenAI / Anthropic 兼容聚合网关。支持官方 API 密钥、自定义端点及用户自配的标准 OAuth 2.0（PKCE 本地回环或设备码）。';
+
+  @override
+  String get allinModeLabel => '网关宿主模式';
+
+  @override
+  String get allinModeInApp => '内置 Ubuntu';
+
+  @override
+  String get allinModeExternal => '外部网关';
+
+  @override
+  String get allinEnableTitle => '运行本地网关';
+
+  @override
+  String get allinEnableHint => '仅监听 127.0.0.1:17332，使用 0600 权限 Bearer 密钥鉴权。';
+
+  @override
+  String get allinInAppUnavailable =>
+      '内置 Ubuntu 仅在本机内置服务器上可用。请切换到「外部网关」连接桌面端 Zkali 网关。';
+
+  @override
+  String get allinExternalUrlField => '网关地址';
+
+  @override
+  String get allinExternalTokenField => '管理 Bearer 密钥';
+
+  @override
+  String get allinExternalTokenHint => '保存于设备安全存储，后续不再明文显示。';
+
+  @override
+  String get allinConnectAction => '连接网关';
+
+  @override
+  String get allinRefreshAction => '刷新';
+
+  @override
+  String allinStatusRunning(int port, String version) {
+    return '运行中 · 端口 $port · v$version';
+  }
+
+  @override
+  String get allinStatusStopped => '网关未运行';
+
+  @override
+  String get allinMetricProviders => '供应商';
+
+  @override
+  String get allinMetricAccounts => '凭据';
+
+  @override
+  String get allinMetricModels => '模型';
+
+  @override
+  String get allinSyncButton => '同步到 OpenCode';
+
+  @override
+  String get allinSyncConfiguredOnly => '仅同步已配置供应商';
+
+  @override
+  String get allinSyncConfiguredOnlyHint => '包含路由分组以及已启用且含有凭据的供应商模型。';
+
+  @override
+  String get allinSyncThinking => '启用五档深度思考';
+
+  @override
+  String allinSyncDone(int count) {
+    return '已同步 $count 个模型到 provider.allin。';
+  }
+
+  @override
+  String allinSyncFailed(String detail) {
+    return '同步 Allin 到服务器配置失败：$detail';
+  }
+
+  @override
+  String get allinTabLabel => '网关分区';
+
+  @override
+  String get allinTabProviders => '供应商';
+
+  @override
+  String get allinTabGroups => '路由分组';
+
+  @override
+  String get allinTabProxies => '代理池';
+
+  @override
+  String get allinSearchProviders => '搜索供应商或模型';
+
+  @override
+  String allinProviderSummary(String lane, int creds, int models) {
+    return '$lane · $creds 凭据 · $models 模型';
+  }
+
+  @override
+  String get allinProviderDisabled => '已停用';
+
+  @override
+  String get allinAddProviderTitle => '添加自定义端点';
+
+  @override
+  String get allinAddProviderHint => 'OpenAI 或 Anthropic 兼容上游。';
+
+  @override
+  String get allinProviderSaved => '供应商已保存。';
+
+  @override
+  String get allinProviderDeleted => '供应商已移除。';
+
+  @override
+  String get allinProviderDeleteAction => '移除自定义供应商';
+
+  @override
+  String get allinProviderDeleteTitle => '移除自定义供应商？';
+
+  @override
+  String get allinProviderDeleteConfirm => '移除供应商';
+
+  @override
+  String get allinProviderEnabledTitle => '启用该供应商';
+
+  @override
+  String get allinProviderModelsField => '模型 ID（逗号分隔）';
+
+  @override
+  String get allinSaveSettingsAction => '保存设置';
+
+  @override
+  String get allinAddTokenSection => 'API 密钥或令牌';
+
+  @override
+  String get allinAccountLabelField => '备注名称（可选）';
+
+  @override
+  String get allinTokenField => 'API 密钥 / Bearer 令牌';
+
+  @override
+  String get allinAddAccountAction => '添加凭据';
+
+  @override
+  String get allinBulkKeysField => '批量 API 密钥（逗号或空格分隔）';
+
+  @override
+  String get allinImportKeysAction => '批量导入';
+
+  @override
+  String allinKeysImported(int added, int total) {
+    return '已导入 $added 个新密钥（共 $total 个）。';
+  }
+
+  @override
+  String get allinOAuthSection => 'OAuth 2.0 授权登录';
+
+  @override
+  String get allinOAuthNotice => '请填写你自己的官方 OAuth 2.0 客户端配置。密钥仅以 0600 权限保存在本地。';
+
+  @override
+  String get allinOAuthFlowLabel => '授权模式';
+
+  @override
+  String get allinOAuthPkce => 'PKCE 回环';
+
+  @override
+  String get allinOAuthDevice => '设备码';
+
+  @override
+  String get allinOAuthClientId => 'Client ID';
+
+  @override
+  String get allinOAuthClientSecret => 'Client Secret（可选）';
+
+  @override
+  String get allinOAuthSecretSaved => '已保存客户端密钥；留空将保持不变。';
+
+  @override
+  String get allinOAuthAuthUrl => '授权地址 (Authorization URL)';
+
+  @override
+  String get allinOAuthDeviceUrl => '设备授权地址 (Device URL)';
+
+  @override
+  String get allinOAuthTokenUrl => '令牌地址 (Token URL)';
+
+  @override
+  String get allinOAuthUserinfoUrl => '用户信息地址（可选）';
+
+  @override
+  String get allinOAuthScope => '权限范围 (Scope)';
+
+  @override
+  String get allinOAuthSave => '保存 OAuth 配置';
+
+  @override
+  String get allinOAuthStart => '开始授权登录';
+
+  @override
+  String allinAuthCardTitle(String name) {
+    return '正在授权 $name';
+  }
+
+  @override
+  String get allinAuthCodeLabel => '设备验证码';
+
+  @override
+  String get allinAuthOpenBrowser => '打开授权页面';
+
+  @override
+  String get allinAuthPasteField => '授权码或回调链接';
+
+  @override
+  String get allinAuthSubmitCode => '提交授权码';
+
+  @override
+  String get allinAuthCancel => '取消';
+
+  @override
+  String get allinAuthPolling => '等待浏览器完成授权…';
+
+  @override
+  String get allinAuthDone => '账号授权成功并已加入号池。';
+
+  @override
+  String get allinAccountsSection => '号池凭据';
+
+  @override
+  String get allinNoCredentials => '暂未添加任何账号或密钥。';
+
+  @override
+  String get allinCooldownChip => '冷却中';
+
+  @override
+  String get allinResetCooldown => '清除冷却';
+
+  @override
+  String get allinRefreshToken => '刷新令牌';
+
+  @override
+  String get allinRemoveAction => '移除';
+
+  @override
+  String get allinGroupsIntro => '按顺序回退的路由分组。请求将从左到右尝试已启用的供应商，并自动跳过冷却中的凭据。';
+
+  @override
+  String get allinGroupIdField => '分组 ID';
+
+  @override
+  String get allinGroupDisplayField => '显示名称';
+
+  @override
+  String get allinGroupTargetsField => '供应商 ID 顺序（逗号分隔）';
+
+  @override
+  String get allinGroupSaveAction => '保存分组';
+
+  @override
+  String get allinGroupSaved => '路由分组已保存。';
+
+  @override
+  String get allinProxiesIntro =>
+      '导入 HTTP CONNECT 或 SOCKS5 代理（显示时自动脱敏）并一键轮询分配给号池账号。';
+
+  @override
+  String get allinProxyInputField => '代理地址（逗号或空格分隔）';
+
+  @override
+  String get allinProxyImportAction => '导入代理';
+
+  @override
+  String get allinProxyAssignAction => '分配给账号';
+
+  @override
+  String get allinProxyTestAction => '测速';
+
+  @override
+  String allinProxyImported(int added, int skipped) {
+    return '已添加 $added 条代理，跳过 $skipped 条。';
+  }
+
+  @override
+  String allinProxyAssigned(int count) {
+    return '已为 $count 个账号轮询分配代理。';
+  }
+
+  @override
+  String get allinProxiesEmpty => '代理池为空。';
+
+  @override
+  String get allinFailureLinux => '内置 Ubuntu 尚未就绪，请先完成环境初始化。';
+
+  @override
+  String get allinFailureNoNode => '内置 Ubuntu 中未找到 Node.js 20+。';
+
+  @override
+  String allinFailureGeneric(String detail) {
+    return '网关操作失败：$detail';
+  }
 }

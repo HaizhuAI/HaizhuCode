@@ -37,6 +37,10 @@ enum KitGlowStyle {
 
   /// The soft ring sweep: a wide soft wash and a thin line, no head.
   softRing,
+
+  /// Exhale-inspired orbiting 1 px optical iridescent prism beam with a soft
+  /// outer bloom (`1/9.5` laps per second).
+  prismBeam,
 }
 
 /// How strongly the live background shows (Settings > Appearance > Live

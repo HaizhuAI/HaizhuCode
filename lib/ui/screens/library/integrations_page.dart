@@ -327,6 +327,16 @@ extension _IntegrationsPage on _IntegrationsScreenState {
                   trailing: const KitChevron(),
                   onTap: () => unawaited(_openCustomProvider()),
                 ),
+              if (widget.controller.capabilities.customProviders)
+                KitRow(
+                  key: const ValueKey('open-allin-gateway'),
+                  leading: KitRow.icon(context, AppIconography.layers),
+                  title: l10n.allinGatewayTitle,
+                  supporting: TextSpan(text: l10n.allinGatewayRowHint),
+                  supportingMaxLines: 2,
+                  trailing: const KitChevron(),
+                  onTap: () => unawaited(_openAllinGateway()),
+                ),
             ],
           ),
       ],

@@ -2499,6 +2499,14 @@
       "reason": "Part file of lib/ui/screens/library_screen.dart (same screen, same library): its elements are listed under that screen's ledger entries; no separate surface."
     },
     {
+      "file": "lib/ui/screens/library/allin_gateway_sheet.dart",
+      "reason": "Part file of lib/ui/screens/library_screen.dart (same screen, same library): hosts the Allin aggregation gateway management sheet opened from Providers."
+    },
+    {
+      "file": "lib/ui/screens/library/allin_gateway_provider_sheet.dart",
+      "reason": "Part file of lib/ui/screens/library_screen.dart (same screen, same library): provider credential and OAuth 2.0 detail sub-sheet opened from the Allin gateway sheet."
+    },
+    {
       "file": "lib/ui/screens/library/integrations_connect.dart",
       "reason": "Part file of lib/ui/screens/library_screen.dart (same screen, same library): its elements are listed under that screen's ledger entries; no separate surface."
     },

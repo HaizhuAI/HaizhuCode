@@ -35,6 +35,22 @@
     "scope": "profile",
     "why": "profile id is the suffix or infix, swept by profileScopedPreferenceKeys"
   },
+  "oc.allinEnabled.": {
+    "scope": "profile",
+    "why": "profile id is the suffix, swept by profileScopedPreferenceKeys"
+  },
+  "oc.allinExtToken.": {
+    "scope": "profile",
+    "why": "profile id is the suffix, swept by ProfileStore.deleteProfile"
+  },
+  "oc.allinToken.": {
+    "scope": "profile",
+    "why": "profile id is the suffix, swept by ProfileStore.deleteProfile"
+  },
+  "oc.allinUrl.": {
+    "scope": "profile",
+    "why": "profile id is the suffix, swept by profileScopedPreferenceKeys"
+  },
   "oc.agentPhoneGate.": {
     "scope": "profile",
     "why": "profile id is the suffix or infix, swept by profileScopedPreferenceKeys"
